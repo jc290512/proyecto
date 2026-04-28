@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    volumes:
+      - datos-redis:/data
+
+volumes:
+  datos-redis:
